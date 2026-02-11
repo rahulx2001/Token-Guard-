@@ -1,0 +1,95 @@
+{
+    "name": "token-guard",
+    "displayName": "Token Guard — AI Token Usage Monitor",
+    "description": "Monitor your AI coding assistant token usage right in VS Code. See remaining tokens, get smart notifications, and manage your plan.",
+    "version": "1.0.1",
+    "publisher": "rahulkumarsingh",
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "keywords": [
+        "token",
+        "usage",
+        "AI",
+        "antigravity",
+        "gemini",
+        "claude",
+        "quota",
+        "monitor"
+    ],
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "tokenGuard.refresh",
+                "title": "Token Guard: Refresh Usage"
+            },
+            {
+                "command": "tokenGuard.showDashboard",
+                "title": "Token Guard: Show Dashboard"
+            },
+            {
+                "command": "tokenGuard.openSettings",
+                "title": "Token Guard: Open Settings"
+            }
+        ],
+        "configuration": {
+            "title": "Token Guard",
+            "properties": {
+                "tokenGuard.refreshInterval": {
+                    "type": "string",
+                    "default": "2m",
+                    "enum": [
+                        "1m",
+                        "2m",
+                        "5m",
+                        "15m"
+                    ],
+                    "enumDescriptions": [
+                        "Every 1 minute",
+                        "Every 2 minutes",
+                        "Every 5 minutes",
+                        "Every 15 minutes"
+                    ],
+                    "description": "How often to refresh token usage data."
+                },
+                "tokenGuard.warningThresholds": {
+                    "type": "array",
+                    "default": [
+                        20,
+                        10,
+                        5
+                    ],
+                    "description": "Warn when remaining percentage drops below these thresholds (descending order)."
+                },
+                "tokenGuard.providers.antigravity": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Enable Antigravity provider."
+                },
+                "tokenGuard.showInStatusBar": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Show token usage in the status bar."
+                }
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "lint": "eslint src --ext ts"
+    },
+    "devDependencies": {
+        "@types/node": "^20.0.0",
+        "@types/vscode": "^1.85.0",
+        "typescript": "^5.3.0"
+    }
+}
